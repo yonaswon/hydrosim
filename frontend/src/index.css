@@ -1,0 +1,110 @@
+/* Google Fonts — must be first */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #0a1628;
+    color: #E0F2F1;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'IBM Plex Mono', Menlo, monospace;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0a1628; }
+  ::-webkit-scrollbar-thumb { background: #00BFA5; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #00897B; }
+}
+
+@layer components {
+  /* Glass-morphism card */
+  .card {
+    background: rgba(17, 34, 64, 0.8);
+    border: 1px solid rgba(0, 191, 165, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+  }
+
+  /* Custom range slider */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #00BFA5;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(0, 191, 165, 0.5);
+    transition: box-shadow 0.15s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 10px rgba(0, 191, 165, 0.8);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #00BFA5;
+    cursor: pointer;
+    border: none;
+  }
+
+  /* Status badge glow */
+  .badge-completed { color: #66BB6A; background: rgba(102,187,106,0.12); }
+  .badge-running   { color: #4DD0E1; background: rgba(77,208,225,0.12); animation: pulse 1.5s infinite; }
+  .badge-failed    { color: #FF7043; background: rgba(255,112,67,0.12); }
+  .badge-pending   { color: #90A4AE; background: rgba(144,164,174,0.12); }
+}
+
+/* Water ripple animation (login background) */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+.ripple-bg::before,
+.ripple-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 191, 165, 0.3);
+  animation: ripple 3s ease-out infinite;
+}
+
+.ripple-bg::after { animation-delay: 1.5s; }
+
+/* Page fade-in transition */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter { animation: fadeIn 0.15s ease-out; }
+
+/* Wave progress bar */
+@keyframes wave-slide {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
